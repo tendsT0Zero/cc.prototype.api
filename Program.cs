@@ -4,7 +4,11 @@ using cc.falaqfood.api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSignalR();
@@ -41,7 +45,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowAngularDev");
 app.UseAuthorization();
-
+app.UseDefaultFiles();  
+app.UseStaticFiles();
 app.MapControllers();
 app.MapHub<PresenceHub>("/hubs/presence");
 
