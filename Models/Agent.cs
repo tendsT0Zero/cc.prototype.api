@@ -1,4 +1,4 @@
-namespace CallCenterPlatform.Api.Models;
+namespace cc.falaqfood.api.Models;
 
 public enum AgentStatus
 {
