@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Falaq Food Call Center(Prototype)</title>
+    <!-- Modern Typography: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background Elements for Glassmorphism Context -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <div class="app-container">
+      <!-- Top Navigation -->
+      <header class="topbar glass-panel">
+        <div class="topbar-left">
+          <div class="logo">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="logo-icon"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              ></path>
+            </svg>
+            <h1>Falaq Food Call Center<span class="dim">/ prototype</span></h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="conn-status">
+            <span class="dot" id="conn-dot"></span>
+            <span id="conn-label">connecting…</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Layout Grid -->
+      <div class="dashboard-grid">
+        <!-- Sidebar: CRM & Reports -->
+        <aside class="sidebar">
+          <!-- REPORTS -->
+          <section class="panel glass-panel" id="panel-reports">
+            <div class="panel-head">
+              <h2>Overview</h2>
+              <button
+                class="btn-icon ghost"
+                data-action="refresh-reports"
+                title="Refresh Reports"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path
+                    d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="stat-grid" id="report-stats">
+              <div class="stat-card">
+                <span class="stat-label">Active</span>
+                <span class="stat-value text-teal" data-key="activeCalls"
+                  >–</span
+                >
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Completed</span>
+                <span class="stat-value" data-key="completedCalls">–</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Missed</span>
+                <span class="stat-value text-red" data-key="missedCalls"
+                  >–</span
+                >
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Avg Handle (s)</span>
+                <span class="stat-value" data-key="averageHandleTimeSeconds"
+                  >–</span
+                >
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Inbound</span>
+                <span class="stat-value text-blue" data-key="inbound">–</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Outbound</span>
+                <span class="stat-value text-purple" data-key="outbound"
+                  >–</span
+                >
+              </div>
+            </div>
+          </section>
+
+          <!-- CRM -->
+          <section class="panel glass-panel" id="panel-crm">
+            <div class="panel-head">
+              <h2>CRM Lookup</h2>
+            </div>
+            <form class="inline-form" id="form-crm">
+              <div class="input-group">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="input-icon"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+                <input
+                  type="text"
+                  name="phone"
+                  placeholder="Phone number"
+                  value="+8801710000001"
+                  required
+                />
+              </div>
+              <button class="btn primary" type="submit">Lookup</button>
+            </form>
+            <div class="kv-card" id="crm-result">
+              <div class="empty-state">
+                <span class="dim">No lookup yet</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Main Workspace: Calls & Agents -->
+        <main class="main-content">
+          <!-- CALLS -->
+          <section class="panel glass-panel" id="panel-calls">
+            <div class="panel-head">
+              <h2>Call Command</h2>
+              <button
+                class="btn-icon ghost"
+                data-action="refresh-calls"
+                title="Refresh Calls"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path
+                    d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="dialer-section">
+              <div class="tabs">
+                <button class="tab active" data-tab="inbound">Inbound</button>
+                <button class="tab" data-tab="outbound">Outbound</button>
+              </div>
+
+              <div class="dialer-forms">
+                <form class="inline-form" id="form-inbound">
+                  <input
+                    type="text"
+                    name="fromNumber"
+                    placeholder="From number"
+                    value="+8801710000001"
+                    required
+                  />
+                  <span class="dim mx-1">→</span>
+                  <input
+                    type="text"
+                    name="toNumber"
+                    placeholder="To number"
+                    value="+8801700000000"
+                    required
+                  />
+                  <button class="btn teal-btn" type="submit">
+                    Simulate Call
+                  </button>
+                </form>
+
+                <form class="inline-form hidden" id="form-outbound">
+                  <input
+                    type="text"
+                    name="fromNumber"
+                    placeholder="From number"
+                    value="+8801700000000"
+                    required
+                  />
+                  <span class="dim mx-1">→</span>
+                  <input
+                    type="text"
+                    name="toNumber"
+                    placeholder="To number"
+                    value="+8801710000002"
+                    required
+                  />
+                  <select
+                    class="custom-select"
+                    name="agentId"
+                    required
+                  ></select>
+                  <button class="btn purple-btn" type="submit">Dial Out</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="calls-lists">
+              <div class="list-section">
+                <h3 class="subhead">
+                  <span class="pulse-indicator"></span> Active Calls
+                </h3>
+                <div class="list" id="active-call-list"></div>
+              </div>
+
+              <div class="list-section">
+                <h3 class="subhead">History</h3>
+                <div class="list" id="history-call-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- AGENTS -->
+          <section class="panel glass-panel" id="panel-agents">
+            <div class="panel-head">
+              <h2>Workforce</h2>
+              <button
+                class="btn-icon ghost"
+                data-action="refresh-agents"
+                title="Refresh Agents"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path
+                    d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+
+            <form class="inline-form add-agent-form" id="form-create-agent">
+              <input type="text" name="name" placeholder="Name" required />
+              <input type="email" name="email" placeholder="Email" required />
+              <input
+                type="text"
+                name="extension"
+                placeholder="Ext"
+                required
+                style="max-width: 80px"
+              />
+              <button class="btn primary" type="submit">Add Agent</button>
+            </form>
+
+            <div class="list agents-grid" id="agent-list"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- EVENT LOG TERMINAL -->
+    <footer class="log-panel glass-panel terminal">
+      <div class="log-head">
+        <div class="terminal-dots">
+          <span class="tdot red"></span>
+          <span class="tdot amber"></span>
+          <span class="tdot green"></span>
+        </div>
+        <h2>System Log</h2>
+        <span class="dim ml-2">every API call + live SignalR event</span>
+        <button
+          class="btn-icon ghost ml-auto"
+          id="btn-clear-log"
+          title="Clear Logs"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path
+              d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div class="log" id="event-log"></div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
